@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sudoku Solver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>AI Sudoku Solver</h1>
+            <p class="app-subtitle">Point your camera at a Sudoku puzzle to solve it instantly</p>
+        </header>
+
+        <main class="app-main">
+            <!-- Camera Interface -->
+            <div class="camera-container">
+                <video id="videoElement" autoplay muted playsinline></video>
+                <canvas id="overlayCanvas"></canvas>
+                <canvas id="processCanvas" style="display: none;"></canvas>
+                
+                <!-- Detection Overlay -->
+                <div class="detection-overlay">
+                    <div class="grid-outline" id="gridOutline"></div>
+                    <div class="solution-overlay" id="solutionOverlay"></div>
+                </div>
+            </div>
+
+            <!-- Status Indicator -->
+            <div class="status-container">
+                <div class="status status--info" id="statusIndicator">
+                    <span class="status-text">Initializing...</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="btn btn--primary" id="startBtn">Start Detection</button>
+                <button class="btn btn--secondary hidden" id="stopBtn">Stop Detection</button>
+                <button class="btn btn--outline" id="switchCameraBtn">Switch Camera</button>
+                <button class="btn btn--outline" id="helpBtn">Help</button>
+            </div>
+
+            <!-- Processing Info -->
+            <div class="processing-info">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Detected Grid</div>
+                        <div class="info-value" id="gridStatus">No</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Digits Found</div>
+                        <div class="info-value" id="digitsCount">0/81</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Solution</div>
+                        <div class="info-value" id="solutionStatus">Pending</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Messages -->
+            <div class="error-container hidden" id="errorContainer">
+                <div class="error-message" id="errorMessage"></div>
+                <button class="btn btn--sm btn--outline" id="dismissError">Dismiss</button>
+            </div>
+        </main>
+
+        <!-- Help Modal -->
+        <div class="modal hidden" id="helpModal">
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>How to Use</h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <ol class="help-steps">
+                        <li>Allow camera access when prompted</li>
+                        <li>Point your camera at a Sudoku puzzle</li>
+                        <li>Ensure the entire grid is visible and well-lit</li>
+                        <li>Hold steady while the app detects the grid</li>
+                        <li>The solution will appear overlaid on empty cells</li>
+                        <li>Red overlay indicates unsolvable puzzles</li>
+                    </ol>
+                    <div class="help-tips">
+                        <h4>Tips for Best Results:</h4>
+                        <ul>
+                            <li>Use good lighting conditions</li>
+                            <li>Keep the puzzle flat and straight</li>
+                            <li>Ensure numbers are clearly visible</li>
+                            <li>Avoid shadows and reflections</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Loading OpenCV.js...</div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script async src="https://docs.opencv.org/4.5.0/opencv.js" onload="onOpenCvReady();" type="text/javascript"></script>
+    <script src="app.js"></script>
+</body>
+</html>
